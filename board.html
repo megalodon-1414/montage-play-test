@@ -2721,7 +2721,7 @@ function clearWatch(now){const key=ST?ST.name+'|'+order().join('>'):'',ok=!SHEET
 function clearRender(){const now=performance.now()/1000;clearWatch(now);if(!XC.on||!XS)return;const e=window.__xcHold!=null?window.__xcHold:now-XC.t0,W=Wd(),H=Hd();
   const fo=XC.end?Math.max(0,1-(now-XC.end)/.5):1;{const tg=XC.mode==='board'?1:0,dt=Math.min(.1,Math.max(0,now-(XC.lt||now)));XC.lt=now;XC.mk+=(tg-XC.mk)*(1-Math.exp(-dt*5))}const mk=XC.mk;
   const hide=e>.45&&fo>.01&&mk<.5;XC.hideGui=hide;
-  if(XC.end&&fo<=0){XC.on=false;XC.hideGui=false;for(const c of hudEl.children)c.style.visibility='';$('gui').style.visibility=$('bSheet').style.visibility='';xgrp.remove(XS.m1,XS.m2);XS.geo.dispose();XS.tex.dispose();XS=null;tl.style.transform='translateX(-50%)';return}
+  if(XC.end&&fo<=0){XC.on=false;XC.hideGui=false;xmon.style.display='none';xmon.style.opacity=0;xui.style.display='none'; /* 12/11 16:01 ユーザー:薄れている途中でこまが飛ぶと、モニタの枠がうっすら残っていた */for(const c of hudEl.children)c.style.visibility='';$('gui').style.visibility=$('bSheet').style.visibility='';xgrp.remove(XS.m1,XS.m2);XS.geo.dispose();XS.tex.dispose();XS=null;tl.style.transform='translateX(-50%)';return}
   xcam.aspect=W/H;xcam.position.set(0,0,Math.max(7,XS.L*1.02));xcam.lookAt(0,0,0);xcam.updateProjectionMatrix();
   // タイムラインは左へ出ていき、ほかの HUD(札・ボタンの板)は隠す
   const tlw=tl.getBoundingClientRect().width||200,off=(W/2+tlw)*Math.pow(Math.min(1,e/.7),2.2);tl.style.transform=`translateX(calc(-50% - ${off}px))`;
@@ -2858,18 +2858,19 @@ function gapForce(res,n){try{const t=res&&res.tiles,P=t&&t.placed;if(!P||P.lengt
   t.route=t.route.filter(e=>e[5]!==k).concat(p.gap.map(g=>[g[0],g[1],g[2],g[3],'gap',k,z]),p.cut.map(c=>[c[0],c[1],c[2],c[3],'cut',k,null]))}catch(e){console.warn('gap',e)}}
 // ---- 簡易版の地図(ばねと棒側の図をそのまま。動きも tTransition のまま)----
 const SM={el:null,prev:null,m:null,gk:null,up:0,box:''};
-function smapInit(){if(!SIMPLE||SM.el)return;const st=document.createElement('style');st.textContent=SRMAP.css+'\n#smapbox{position:absolute;z-index:2;pointer-events:none;background:#f8f3e8ee;border:1px solid #1f313333;border-radius:12px;box-shadow:0 6px 18px #0002;padding:8px}#smapbox svg{width:100%;height:100%;display:block}body.simple canvas.hudpc{opacity:0!important}body.simple .fcard{cursor:grab!important;touch-action:none}';document.head.appendChild(st);
+function smapInit(){if(!SIMPLE||SM.el)return;const st=document.createElement('style');st.textContent=SRMAP.css+'\n#smapbox{position:absolute;z-index:2;pointer-events:none;background:#f8f3e8ee;border:1px solid #1f313333;border-radius:12px;box-shadow:0 6px 18px #0002;padding:8px}#smapbox svg{width:100%;height:100%;display:block}body.simple canvas.hudpc,body.simple canvas.hudlk{opacity:0!important}#smapbox{--ink:#1f3133;--panel:#f8f3e8;--bad:#a8321f}#smapbox line[stroke="var(--ink)"],#smapbox polyline[stroke="var(--ink)"],#smapbox path[stroke="var(--ink)"],#smapbox circle[stroke="var(--ink)"]{stroke:#f7ab08}#smapbox circle[fill="var(--ink)"],#smapbox .head,#smapbox .walker{fill:#f7ab08}body.simple .fcard{cursor:grab!important;touch-action:none}';document.head.appendChild(st);
   const b=document.createElement('div');b.id='smapbox';b.innerHTML='<svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="盤の図"></svg>';document.body.appendChild(b);SM.box=b;SM.el=b.firstChild}
 function smapSet(pred){if(!SIMPLE||!ST)return;smapInit();SM.gk=pred||null;const si=SR.STAGES.indexOf(ST);if(si<0)return;const ids=order();let res=RES,ghost=null,tr=null;
   if(pred){try{res=solveAll(ids.concat(pred)).res;SR.setStage(ST)}catch(e){res=null}ghost=ids.length;if(!res||!res.tiles||res.tiles.placed.length<=ids.length)return}
   if(!res||!res.tiles)return;
   if(!pred){const pv=SM.prev;if(pv&&pv.st===ST&&pv.res!==res){try{tr=SRMAP.trans(si,pv,res,ids)}catch(e){tr=null}}SM.prev={res,ids,st:ST}}
   SM.m={res,ghost,tr,t0:performance.now(),si};smapFrame(tr?0:1)}
-function smapFrame(k){const m=SM.m;if(!m||!SM.el)return;try{if(m.tr&&k<1){m.tr.k=k;SRMAP.draw(SM.el,m.si,m.res,m.ghost,m.tr)}else{m.tr=null;SRMAP.draw(SM.el,m.si,m.res,m.ghost,null)}}catch(e){m.tr=null;console.warn('地図',e)}}
+function smapFrame(k){const m=SM.m;if(!m||!SM.el)return;try{if(m.tr&&k<1){m.tr.k=k;SRMAP.draw(SM.el,m.si,m.res,m.ghost,m.tr)}else{m.tr=null;SRMAP.draw(SM.el,m.si,m.res,m.ghost,null)}}catch(e){m.tr=null;console.warn('地図',e)}
+  /* 12/11 16:01 ユーザー:図は勝手に動かさない。図の範囲は、ステージの間は広がるだけ(寄り引き・ずらしをしない) */
+  try{const v=(SM.el.getAttribute('viewBox')||'').split(/\s+/).map(Number);if(v.length===4&&v.every(isFinite)){let b=SM.vbSt===ST&&SM.vb?SM.vb:null;const n=[v[0],v[1],v[0]+v[2],v[1]+v[3]];b=b?[Math.min(b[0],n[0]),Math.min(b[1],n[1]),Math.max(b[2],n[2]),Math.max(b[3],n[3])]:n;SM.vb=b;SM.vbSt=ST;SM.el.setAttribute('viewBox',[b[0],b[1],b[2]-b[0],b[3]-b[1]].join(' '))}}catch(_){}}
 function smapStep(){if(!SIMPLE)return;smapInit();const W=Wd(),H=Hd(),top=Math.round(H*.56),bot=H-62,h=Math.max(120,bot-top),w=Math.round(Math.max(240,Math.min(W-2*(+SET.card+70),h*1.9))),key=[W,H,w,h].join();
   if(key!==SM.key){SM.key=key;const b=SM.box.style;b.left=Math.round(W/2-w/2)+'px';b.top=top+'px';b.width=w+'px';b.height=h+'px'}
   SM.box.style.visibility=XC.hideGui?'hidden':'';
-  const gk=grab&&grab.cand?grab.id:null;if(gk!==SM.gk)smapSet(gk);
   const m=SM.m;if(m&&m.tr)smapFrame(Math.min(1,(performance.now()-m.t0)/Math.max(1,m.tr.dur)))}
 function relayout(){const {res,done}=solveAll(order());if(SHEET&&SHEET.gapN!=null)gapForce(res,SHEET.gapN);RES=res;DONE=done;if(!res)return;setTimeout(rampUpdate,0);zebraUpdate(res);const P=res.tiles.placed;ringUpdate(res);
   placed.forEach((T,k)=>{const p=P[k];if(!p||!p.cut||!p.cut.length)return;Object.assign(T,posOf(T.S,p));T.jump=!!p.jump});
@@ -3044,7 +3045,7 @@ function meetStep(t){const M=MEET;if(!M)return;if(!RES||!RES.closed||!GHOST&&!M.
   if(M.fl){M.fl.scale.setScalar(1+.7*uM);M.fl.material.opacity=.6*(1-uM);if(uM>=1)meetEnd()}}
 function cutUp(){const T=grab;if(!T)return;SM.up=performance.now();grab=null;if(T.cand&&T.p>.6)snap(T,performance.now()/1000);else T.st='float'}
 let drag=null;
-cv.addEventListener('pointerdown',e=>{if(!READY)return;if(cutDown(e))return;if(topOn)setTop(false);drag=[e.clientX,e.clientY];try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointerdown',e=>{if(!READY)return;if(cutDown(e))return;if(SIMPLE)return;if(topOn)setTop(false);drag=[e.clientX,e.clientY];try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 // 12/10 18:55 ユーザー「その場で円を描いたら一回転してくれるような、直感的なものに」:地面をつかんで回す。指の下の地面の点が、盤の中央のまわりを指について回るように、カメラを左右に回す
 // (盤の下側で右から左へ → 時計回り、上側で同じ動き → 反時計回り。円を描けば一回転)。指が地平線より上・盤の中央のすぐ近くの時は、前の横ドラッグの回し方
 const _rc=new THREE.Raycaster(),_gp=new THREE.Plane(new THREE.Vector3(0,1,0),0),_gv=new THREE.Vector3();
@@ -3212,7 +3213,7 @@ function vShot(T,tv){const S=T.S,m=T.g.matrixWorld,C=S.cam,W=T.walker;T.g.update
 
 // ---- HUD:札・点・棒・ばね・タイムライン ----
 const pc=document.createElement('canvas');pc.className='hudpc';pc.style.cssText='position:absolute;left:0;top:0;pointer-events:none;z-index:4';hudEl.appendChild(pc);let pcx=pc.getContext('2d');const ycv=document.createElement('canvas'),ycx=ycv.getContext('2d'),wcv=document.createElement('canvas'),wcx=wcv.getContext('2d');
-const LK=[];const lkc=i=>{if(!LK[i]){const c=document.createElement('canvas');c.style.cssText='position:absolute;pointer-events:none;z-index:5';hudEl.appendChild(c);LK[i]={c,x:c.getContext('2d')}}return LK[i]};
+const LK=[];const lkc=i=>{if(!LK[i]){const c=document.createElement('canvas');c.className='hudlk';c.style.cssText='position:absolute;pointer-events:none;z-index:5';hudEl.appendChild(c);LK[i]={c,x:c.getContext('2d')}}return LK[i]};
 const fz=document.createElement('canvas');fz.style.cssText='position:absolute;pointer-events:none;z-index:4;display:none';hudEl.appendChild(fz);const fzx=fz.getContext('2d');
 const tl=document.createElement('div');tl.style.cssText='position:absolute;left:50%;top:52px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;opacity:.85;z-index:6;pointer-events:none';hudEl.appendChild(tl);if(SHEET)tl.style.display='none';
 // タイムライン(80d §1):画面の上のまん中。1コマ 64×46px、札と同じ横向きのフィルム(上下に環境の色の帯、まん中に黒の地と映像)
