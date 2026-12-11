@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スタート演出</title>
+<style>
+html,body{margin:0;height:100%;background:#e9e4d4;color:#1f3133;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#dots{position:fixed;left:50%;top:70%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;transition:opacity .5s}#dots i{display:block;width:10px;height:10px;border-radius:50%;background:#1f3133;opacity:.25}#dots i:last-child{width:15px;height:15px}
+#bar{display:none;position:fixed;left:14px;top:12px;font-size:12px;line-height:1.5;background:#e9e4d4dd;padding:8px 12px;border-radius:8px;max-width:460px;max-height:calc(100% - 40px);overflow:auto}
+#bar b{font-weight:600;font-size:14px}
+#st{opacity:.7}
+#bar button{font:inherit;padding:3px 10px;border-radius:999px;border:1px solid #1f313355;background:#fff8;cursor:pointer}
+#ops{display:grid;grid-template-columns:auto 150px;gap:3px 10px;align-items:center;margin-top:6px}
+#ops h4{grid-column:1/3;margin:6px 0 0;font-size:12px;font-weight:600;opacity:.75}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="cv"></canvas><div id="diag" style="position:fixed;left:10px;bottom:8px;font:12px/1.5 ui-monospace,monospace;color:#e9e4d4;opacity:.8;white-space:pre;pointer-events:none;z-index:9"></div><div id="dots"><i></i><i></i><i></i></div>
+<div id="bar"><b>家の同一視 キービジュアル試作</b><br>
+離れた2つの区画にある同じ家を、歪んだ空間でつなぐ試作です。家だけを薄い切れ端にして、左の家から右の家へ少しずつずらして並べています(スリットスキャンを位置でやる)。両側の家の外側の半分はそのまま。間は、オレンジから緑へ段階を踏んで変わります。ドラッグで回す・ホイールで寄る。<br>
+<span id="st">家を読み込み中…</span>
+<div id="ops" style="display:none">
+<h4>つなぎ方</h4>
+<span>2つの区画の距離</span><input id="oD" type="range" min="0" max="200" step="1" value="0">
+<span>奥行きのずれ</span><input id="oZ" type="range" min="-70" max="70" step="1" value="0">
+<span>曲がり方</span><select id="oBend"><option value="mid" selected>横→奥→横(まん中で)</option><option value="xz">先に横、あとで奥へ</option><option value="zx">先に奥、あとで横へ</option><option value="line">まっすぐ斜め</option></select>
+<span>曲がり角の丸さ</span><input id="oBr" type="range" min="0" max="40" step="1" value="8">
+<span>切れ端の間隔(家の幅に対して)</span><input id="oN" type="range" min=".15" max="2" step=".01" value=".4">
+<span>切れ端の透け(0=すっかり透ける)</span><input id="oMa" type="range" min=".1" max="1" step=".01" value=".5">
+<span>切る位置(家の中で)</span><input id="oC" type="range" min=".2" max=".8" step=".005" value=".35">
+<span>ゆらぎ</span><input id="oA" type="range" min="0" max=".3" step=".005" value="0">
+<span>ゆらぎの細かさ</span><input id="oF" type="range" min=".5" max="8" step=".1" value="5.3">
+<span>ねじれ(高さでずらす)</span><input id="oT" type="range" min="-.6" max=".6" step=".01" value="0">
+<h4>色</h4>
+<span>緑になり始める所</span><input id="oG0" type="range" min="0" max=".9" step=".01" value="0">
+<span>まっ緑になる所</span><input id="oG1" type="range" min=".1" max="1" step=".01" value=".22">
+<span>色の段数</span><input id="oSt" type="range" min="1" max="8" step="1" value="4">
+<span>網点の大きさ</span><input id="oDot" type="range" min="1" max="6" step=".25" value="2">
+<span>緑の色</span><input id="oGc" type="color" value="#9fe6c2">
+<span>緑に明暗を残す</span><input id="oGl" type="range" min="0" max="1" step=".01" value=".91">
+<span>色収差</span><input id="oCA" type="range" min="0" max="14" step=".5" value="9.5">
+<h4>ガラス</h4>
+<span>強さ</span><input id="oU" type="range" min="0" max="1" step=".01" value=".95">
+<span>下の淀み</span><input id="oUm" type="range" min="0" max="1" step=".01" value=".55">
+<span>淀みの色</span><input id="oUmc" type="color" value="#e8553a">
+<span>ふちの明るさ</span><input id="oUr" type="range" min="0" max="1.5" step=".01" value=".7">
+<span>ふちの幅</span><input id="oUw" type="range" min="2" max="30" step="1" value="20">
+<span>中心の透け</span><input id="oUt" type="range" min="0" max="1" step=".01" value=".54">
+<span>光の色</span><input id="oUc" type="color" value="#b6ffe0">
+<span>発光のにじみ</span><input id="oUg" type="range" min="0" max="1" step=".01" value=".3">
+<h4>差し色の波</h4>
+<span>強さ</span><input id="oW" type="range" min="0" max="1" step=".01" value="0">
+<span>色</span><input id="oWc" type="color" value="#ffb347">
+<span>波の幅</span><input id="oWw" type="range" min="40" max="600" step="5" value="220">
+<span>速さ</span><input id="oWs" type="range" min="0" max="2" step=".01" value=".35">
+<span>ゆらぎ</span><input id="oWj" type="range" min="0" max="1" step=".01" value=".55">
+<span>向き</span><input id="oWa" type="range" min="0" max="180" step="1" value="28">
+<span>ガラスに強く</span><input id="oWg" type="range" min="0" max="1" step=".01" value=".6">
+<h4>画質</h4>
+<span>描く解像度(なめらかさ)</span><input id="oQ" type="range" min=".75" max="2" step=".25" value="1">
+</div>
+<div style="margin-top:6px"><button id="hide" type="button">つまみをたたむ</button> <span id="fps" style="opacity:.6"></span></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './jsm/GLTFLoader.js';
+import {makeCloudMat} from './cloud.js';
+const $=id=>document.getElementById(id),$v=id=>+$(id).value,cv=$('cv');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:false});R.outputColorSpace=THREE.LinearSRGBColorSpace;
+const scene=new THREE.Scene(),BG=new THREE.Color('#3c3d3b'),BG0=new THREE.Color('#3c3d3b'),BG1=new THREE.Color('#e9e4d4');scene.background=BG;scene.fog=new THREE.Fog(BG,260,900);
+const QS=new URLSearchParams(location.search),WAIT=QS.get('wait')==='1';let GO=0,LOADED=0;
+// 親のページ(盤)の読み込みが終わってから家が開く。それまでは家と読み込み中の点だけ
+addEventListener('message',e=>{if(e.data&&e.data.start==='go'&&!GO){GO=1;if(LOADED&&T0==null)T0=performance.now()/1000}});
+const SPLIT=Math.max(.3,+(QS.get('split')||2));
+const cam=new THREE.PerspectiveCamera(22,1,1,3000);
+const sun=new THREE.DirectionalLight('#fff4e2',2.6);sun.position.set(-60,90,50);scene.add(sun);scene.add(new THREE.HemisphereLight('#dfe8e4','#b9a98f',1.2));
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshLambertMaterial({color:'#aebfb9',transparent:true,opacity:0}));ground.rotation.x=-Math.PI/2;ground.position.y=-6.5;scene.add(ground);
+const WVN=12,WU={uN:{value:0},uR:{value:Array.from({length:WVN},()=>new THREE.Vector4())},uA:{value:new Array(WVN).fill(99)},uT:{value:0},uCol:{value:new THREE.Color('#eef3ee')}};
+const WMAT=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:WU,
+ vertexShader:'varying vec2 vP;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xz;gl_Position=projectionMatrix*viewMatrix*w;}',
+ fragmentShader:`precision highp float;varying vec2 vP;uniform int uN;uniform vec4 uR[${WVN}];uniform float uA[${WVN}];uniform float uT;uniform vec3 uCol;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ vec2 cell(vec2 p){vec2 i=floor(p),f=fract(p);float d1=8.,g=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(float(x),float(y)),r=o+vec2(h(i+o),h(i+o+17.))*.7+.15-f;float d=dot(r,r);if(d<d1){d1=d;g=h(i+o+3.1);}}return vec2(sqrt(d1),g);}
+ float sdR(vec2 p,vec4 r){vec2 q=abs(p-r.xy)-r.zw;float m=max(q.x,q.y);if(m<0.)return m;float eu=length(max(q,0.));return mix(m,eu,smoothstep(3.,30.,eu));}
+ float D(vec2 p){float d=1e5;for(int i=0;i<${WVN};i++){if(i>=uN)break;d=min(d,sdR(p,uR[i]));}return d;}
+ float G(vec2 p){float d=1e5,g=1.;for(int i=0;i<${WVN};i++){if(i>=uN)break;float di=sdR(p,uR[i]);if(di<d){d=di;g=smoothstep(.9,3.6,uA[i]);}}return g;}
+ // 波の高さ:土台からの距離で輪になり、外へ流れる。距離はノイズで少しゆがめる
+ float W(vec2 p,float d){float n=vn(p*.07+vec2(uT*.15,-uT*.1))-.5;return sin(((d+n*3.)-uT*2.2)/6.5*6.2832)*exp(-max(d,0.)/14.)*smoothstep(.3,2.5,d);}
+ void main(){float d=D(vP);if(d<-.2)discard;
+  float pk=0.;for(int i=0;i<${WVN};i++){if(i>=uN)break;float a=uA[i];if(a<3.){float di=sdR(vP,uR[i]),r=a*16.;pk=max(pk,(1.-smoothstep(0.,1.6,abs(di-r)))*exp(-a*1.3));}}
+  float gn=G(vP),w=W(vP,d)*gn,e=.6,gx=W(vP+vec2(e,0.),D(vP+vec2(e,0.)))*gn-w,gz=W(vP+vec2(0.,e),D(vP+vec2(0.,e)))*gn-w;
+  // 水面の模様:砂粒のような丸い網点の地。波の傾きで模様がずれる(屈折のように)
+  vec2 q=vP+vec2(gx,gz)/e*2.4;
+  vec2 c1=cell(q/1.7+vec2(uT*.02,0.));vec3 base=vec3(.62,.71,.69)*(1.+(c1.y-.5)*.045);base*=1.-smoothstep(.2,1.,-w)*.07;
+  // 波の山・ふち・はめた瞬間の輪:フィルムの帯の融合と同じ、丸い網点が混ざる割合で大きくなって融け合う
+  float rim=(1.-smoothstep(.1,1.6,d))*(.35+.65*gn);float cov=clamp(smoothstep(.12,.75,w)*1.1+rim*.95+pk,0.,1.);
+  float ns=vn(q*.35+uT*.1);cov=clamp(cov+(ns-.5)*.35*cov,0.,1.);
+  vec2 c2=cell(q/.9);float rad=.82*sqrt(cov),aa=fwidth(c2.x)*1.2;float dm=1.-smoothstep(rad-aa,rad+aa,c2.x);if(cov>.97)dm=1.;if(cov<.03)dm=0.;
+  vec3 col=mix(base,uCol,dm);
+  float al=.78*(1.-smoothstep(160.,520.,d));gl_FragColor=vec4(col,al);}`});
+function walkUpd(){const Wf=document.getElementById('simpsrc'),Wn=Wf&&Wf.contentWindow,M=Wn&&Wn.__MAT;if(!M)return;const on=$('cWalkOn').checked;
+  for(const k of ['walk','walkP','walkCity','walkCityP']){const R=M[k]&&M[k].userData.role;if(!R)continue;if(!R._keep)R._keep=[R.d.value.clone(),R.m.value.clone(),R.l.value.clone(),R.d2.value.clone(),R.m2.value.clone(),R.l2.value.clone()];
+    if(!on){[R.d,R.m,R.l,R.d2,R.m2,R.l2].forEach((u,i)=>u.value.copy(R._keep[i]));continue}const c=new THREE.Color($('cWalk').value);for(const [u,f] of [[R.d,.86],[R.m,1],[R.l,1.05],[R.d2,.86],[R.m2,1],[R.l2,1.05]]){const r=Math.min(1,c.r*f),g=Math.min(1,c.g*f),b=Math.min(1,c.b*f);u.value.setRGB?u.value.setRGB(r,g,b):u.value.set(r,g,b)}}}
+const water=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),WMAT);water.rotation.x=-Math.PI/2;water.position.y=-3.2;water.visible=false;scene.add(water);
+const CLD=makeCloudMat(THREE);const cloud=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),CLD);cloud.rotation.x=-Math.PI/2;cloud.position.y=40;cloud.visible=false;scene.add(cloud);
+
+let az=.0,pol=.16,dist=78,LX=0;const place=()=>{cam.position.set(LX+Math.sin(az)*Math.cos(pol)*dist,Math.sin(pol)*dist,Math.cos(az)*Math.cos(pol)*dist);cam.lookAt(LX,6,0)};
+let drag=null;cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag[0])*.006;pol=Math.max(.02,Math.min(1.5,pol+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]});cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(40,Math.min(600,dist*(1+e.deltaY*.001)))},{passive:false});
+const size=()=>{R.setPixelRatio(Math.min(1.5,devicePixelRatio)*$v('oQ'));R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;const pw=$('ops').style.display!=='none'?230:0;if(pw)cam.setViewOffset(innerWidth,innerHeight,-pw,0,innerWidth,innerHeight);else cam.clearViewOffset();cam.updateProjectionMatrix()};
+addEventListener('resize',size);$('oQ').addEventListener('input',size);
+$('hide').onclick=()=>{const o=$('ops'),hid=o.style.display==='none';o.style.display=hid?'grid':'none';$('hide').textContent=hid?'つまみをたたむ':'つまみを出す';size()};size();
+
+// ── 家の切れ端:家を「切れ端の枚数」ぶん、1回の描画でまとめて描く(インスタンス描画)。
+//    切れ端ごとの位置ずらしと、切り取る範囲(切る位置±幅)はシェーダーの中で決める。描画の回数は切れ端の数に関係なく、材質の数だけ。
+const MAXN=121;const SL=new Float32Array(MAXN*4),SLE=new Float32Array(8); // 切れ端ごとに [ずらすx, ずらすz, k(0〜1), 切る位置]
+const U={uX0:{value:0},uW:{value:13},uH:{value:13},uTilt:{value:0},uHw:{value:.02}};
+const VHEAD=`attribute vec4 aSl;uniform float uX0,uW;varying float vS,vY,vK,vC;`,VBODY=`vS=(transformed.x-uX0)/uW;vY=transformed.y;vK=aSl.z;vC=aSl.w;transformed.x+=aSl.x;transformed.z+=aSl.y;`;
+const FHEAD=`uniform float uH,uTilt,uHw;varying float vS,vY,vK,vC;`,FCUT=`{float s=vS-uTilt*(vY/uH-.3);if(vK<.0005){if(s>vC+uHw)discard;}else if(vK>.9995){if(s<vC-uHw)discard;}else if(abs(s-vC)>uHw)discard;}`;
+const GRAD=(()=>{const d=new Uint8Array([90,90,90,255,170,170,170,255,255,255,255,255]);const t=new THREE.DataTexture(d,3,1);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t})();
+function toonOf(m){const t=new THREE.MeshToonMaterial({color:m.color?m.color.clone():new THREE.Color('#ccc'),map:m.map||null,gradientMap:GRAD});t.name=m.name;return t}
+const OLU={uOL:{value:.2}};
+function outlineMat(){const n=new THREE.MeshBasicMaterial({color:'#1f2a2b',side:THREE.BackSide});n.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U,OLU);
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uOL;\n'+VHEAD).replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=normalize(normal)*uOL;\n'+VBODY);
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+FHEAD).replace('void main() {','void main() {\nif(vK>.0005&&vK<.9995)discard;\n'+FCUT)};n.customProgramCacheKey=()=>'sliceOL';return n}
+function sliceMat(m){const n=m.clone();n.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+VHEAD).replace('#include <begin_vertex>','#include <begin_vertex>\n'+VBODY);
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+FHEAD).replace('void main() {','void main() {\n'+FCUT)};n.customProgramCacheKey=()=>'slice';n.side=THREE.DoubleSide;return n}
+// つなぎ目の量(R=色収差の強さ、G=緑の量)を描く材質
+const MK=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:Object.assign({uG0:{value:.1},uG1:{value:.6}},U),
+ vertexShader:VHEAD+`void main(){vec3 transformed=position;`+VBODY+`gl_Position=projectionMatrix*modelViewMatrix*vec4(transformed,1.);}`,
+ fragmentShader:FHEAD+`uniform float uG0,uG1;void main(){`+FCUT+`float s=vS-uTilt*(vY/uH-.3),amt=1.,cen=1.-abs(2.*vK-1.);
+  if(vK<.0005){amt=smoothstep(vC-.12,vC+uHw,s);}else if(vK>.9995){amt=1.-smoothstep(vC-uHw,vC+.12,s);}
+  float g=(vK<.0005||vK>.9995)?amt*.18:smoothstep(uG0,uG1,cen);gl_FragColor=vec4(amt,g,clamp(vY/uH,0.,1.),(vK<.0005||vK>.9995)?1.:.5);}`}); // a=1:両端の家、.5:まん中の切れ端
+const BLK=new THREE.MeshBasicMaterial({color:0x000000});
+const MIDM=[];let house=null,baseA=null,baseB=null,slAttrs=[],SRC=[],SLAB={a:1,b:0},DMF=60;
+const loader=new GLTFLoader();
+// アーティファクトの中では data: の読み込みが禁止されているので、中のデータを blob: に置き換えてから読む
+async function loadGltf(url){const j=await (await fetch(url)).json();const toBlob=u=>{const m=/^data:([^;,]*)(;base64)?,(.*)$/.exec(u);if(!m)return u;const bin=atob(m[3]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:m[1]||'application/octet-stream'}))};
+  for(const b of j.buffers||[])if(b.uri)b.uri=toBlob(b.uri);for(const im of j.images||[])if(im.uri)im.uri=toBlob(im.uri);return loader.parseAsync(JSON.stringify(j),'')}
+Promise.all([loadGltf('models/home_house.gltf.json'),loadGltf('models/home_base.gltf.json')]).then(([h,b])=>{
+  // 家の壁はオレンジ(キービジュアルの色)
+  const orange=m=>{if(m&&m.name==='wall_home'&&!m.userData.calm){m.userData.calm=1;m.color.set('#d9a93a')}}; // 家の黄色は少し落ち着かせる
+  b.scene.traverse(o=>{if(o.isMesh)orange(o.material)});
+  baseA=b.scene;baseB=b.scene.clone();scene.add(baseA,baseB);baseA.scale.setScalar(.001);baseB.scale.setScalar(.001);
+  house=new THREE.Group();h.scene.updateMatrixWorld(true);const bb=new THREE.Box3();
+  // 軽くするため:両端の家(全体)と、まん中の切れ端(切り口のまわりだけ切り出した形)を分けて描く
+  h.scene.traverse(o=>{if(!o.isMesh)return;const g=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone());g.applyMatrix4(o.matrixWorld);
+    const ie=new THREE.InstancedBufferGeometry();for(const k in g.attributes)ie.setAttribute(k,g.attributes[k]);
+    const ae=new THREE.InstancedBufferAttribute(SLE,4);ae.setUsage(THREE.DynamicDrawUsage);ie.setAttribute('aSl',ae);slAttrs.push(ae);ie.instanceCount=2;
+    orange(o.material);const mat=sliceMat(toonOf(o.material));const m=new THREE.Mesh(ie,mat);m.frustumCulled=false;m.userData.end=1;house.add(m);
+    const im=new THREE.InstancedBufferGeometry();const am=new THREE.InstancedBufferAttribute(SL,4);am.setUsage(THREE.DynamicDrawUsage);im.setAttribute('aSl',am);slAttrs.push(am);im.instanceCount=0;
+    const mmat=sliceMat(toonOf(o.material));mmat.transparent=true;mmat.depthWrite=false;mmat.opacity=.5;MIDM.push(mmat);const mm=new THREE.Mesh(im,mmat);mm.frustumCulled=false;mm.userData.mid=1;mm.renderOrder=3;house.add(mm);SRC.push({g,mm});g.computeBoundingBox();bb.union(g.boundingBox)});
+  scene.add(house);U.uX0.value=bb.min.x;U.uW.value=bb.max.x-bb.min.x;U.uH.value=Math.max(6,bb.max.y);
+  $('st').textContent='ok';LOADED=1;if(!WAIT||GO)T0=performance.now()/1000;}).catch(e=>{$('st').textContent='読み込みに失敗:'+e.message;console.error(e)});
+
+// ── 画面の処理:緑の段+網点、色収差、ウランガラス ──
+const mkRT=()=>new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:4});
+const RT=mkRT(),RM=new THREE.WebGLRenderTarget(4,4),RB=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType});
+const post=new THREE.ShaderMaterial({uniforms:{t:{value:null},m:{value:null},b:{value:null},uPx:{value:new THREE.Vector2()},uCA:{value:5},uRes:{value:new THREE.Vector2()},uDot:{value:4},uSt:{value:4},uGC:{value:new THREE.Color()},uGl:{value:.5},
+   uU:{value:0},uUC:{value:new THREE.Color()},uUt:{value:.5},uUg:{value:.5},uUm:{value:.5},uUMC:{value:new THREE.Color()},uUr:{value:.7},uUw:{value:10},uT:{value:0},uW:{value:.35},uWC:{value:new THREE.Color()},uWw:{value:220},uWs:{value:.35},uWj:{value:.5},uWa:{value:.5},uWg:{value:.6},uOn:{value:0},uBG:{value:new THREE.Color()},uOLw:{value:3},uOLC:{value:new THREE.Color('#1f2a2b').convertSRGBToLinear()}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`uniform sampler2D t,m,b;uniform vec2 uPx,uRes;uniform float uOn,uCA,uDot,uSt,uGl,uU,uUt,uUg,uUm,uUr,uUw,uT,uW,uWw,uWs,uWj,uWa,uWg;uniform vec3 uGC,uUC,uUMC,uWC,uBG,uOLC;uniform float uOLw;varying vec2 vUv;
+ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+ vec2 cell(vec2 p){vec2 i=floor(p),f=fract(p);float d1=8.,h=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(float(x),float(y)),r=o+vec2(hash(i+o),hash(i+o+17.))*.7+.15-f;float d=dot(r,r);if(d<d1){d1=d;h=hash(i+o+3.1);}}return vec2(sqrt(d1),h);}
+ float lum(vec3 c){return dot(c,vec3(.3,.55,.15));}
+ vec3 s2(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));}
+ void main(){vec2 mk=texture2D(m,vUv).rg*uOn;float a=max(mk.r,max(texture2D(m,vUv+uPx*vec2(3.,0.)).r,texture2D(m,vUv-uPx*vec2(3.,0.)).r)*.7);vec2 o=uPx*vec2(1.,.25)*uCA*a*mk.g;
+  vec3 c=vec3(texture2D(t,vUv+o).r,texture2D(t,vUv).g,texture2D(t,vUv-o).b);float cov=clamp(mk.g,0.,1.);
+  // ウランガラス:緑の所は、後ろ(家が無い景色)がゆがんで透け、ふちが光り、まわりに光がにじむ
+  vec3 G=mix(uGC,uGC*clamp(lum(c)/max(lum(uGC),.01),.35,1.8),uGl);
+  // ガラス:緑の所だけ。下は淀んで暗く濁り、ふちは明るく、中心(ふちから遠い所)は後ろが少しゆがんで透ける
+  if(uU>0.&&cov>.001){float bl=0.;for(int i=0;i<16;i++){float an=float(i)*2.3998,r=sqrt((float(i)+.5)/16.)*uUw;bl+=texture2D(m,vUv+vec2(cos(an),sin(an))*uPx*r*2.).g;}bl/=16.;
+   float h=texture2D(m,vUv).b,inner=smoothstep(.55,.95,bl/max(cov,.01)),edge=clamp(1.-bl/max(cov,.01),0.,1.);edge=smoothstep(.08,.5,edge);
+   vec2 dz=vec2(texture2D(m,vUv+uPx*vec2(6.,0.)).g-texture2D(m,vUv-uPx*vec2(6.,0.)).g,texture2D(m,vUv+uPx*vec2(0.,6.)).g-texture2D(m,vUv-uPx*vec2(0.,6.)).g);
+   vec3 bg=uBG;
+   vec3 gl=G;gl=mix(gl,bg*mix(vec3(1.),uGC*1.6,.55),uUt*inner*(.35+.65*h));        // 中心は透ける(上ほど澄む)
+   gl=mix(gl,uUMC*(.55+.45*lum(c)),uUm*pow(1.-h,1.6));                            // 下は淀む
+   gl+=uUC*uUr*edge*(.45+.55*h);                                                    // ふちが明るい
+   G=mix(G,gl,uU);}
+  if(cov>.001){float v=cov*uSt,lo=floor(v),f=v-lo;vec2 ce=cell(vUv*uRes/uDot);float rad=.82*sqrt(f),dm=1.-smoothstep(rad-.12,rad+.12,ce.x);if(f<.02)dm=0.;c=mix(c,G,min(1.,(lo+dm)/uSt));}
+  if(uU>0.&&uUg>0.){float gl=0.;for(int i=0;i<12;i++){float an=float(i)*2.3998,r=(4.+float(i)*2.6);gl+=texture2D(m,vUv+vec2(cos(an),sin(an))*uPx*r*3.).g;}gl/=12.;c+=uUC*gl*uUg*uU*.45;}
+  // 差し色の波:画面全体を、ゆらぎながら斜めに流れるやわらかい光の帯(ガラスの所は強め)
+  if(uW>0.){vec2 q=vUv*uRes;vec2 d=vec2(cos(uWa),sin(uWa));float w=(vn(q/(uWw*1.3)+vec2(uT*.07,0.))-.5)*uWj*3.+(vn(q/(uWw*.45)-vec2(0.,uT*.05))-.5)*uWj*.8;
+   float ph=dot(q,d)/uWw-uT*uWs+w,band=pow(.5+.5*sin(ph*6.2832),6.)*(.6+.4*sin(ph*1.7+1.3));float obj=texture2D(m,vUv).a;float k=uW*band*(1.+uWg*2.*cov)*.5*obj; // 波は物(区画と家)の上だけ
+   vec3 ac=uWC*(.6+.6*lum(c));c=1.-(1.-c)*(1.-ac*k);c=mix(c,c*mix(vec3(1.),uWC*1.4,.5),k*.35);}
+  // 輪郭線:何もない所(背景)のうち、両端の家のすぐ外側を線の色でぬる(屋根まで外形ぜんぶに付く)
+  {float a0=texture2D(m,vUv).a;if(a0<.25&&uOLw>0.){float hit=0.;for(int i=0;i<16;i++){float an=float(i)*.3927;vec2 d=vec2(cos(an),sin(an))*uPx*uOLw;hit+=step(.75,texture2D(m,vUv+d).a)+step(.75,texture2D(m,vUv+d*.5).a);}c=mix(c,uOLC,clamp(hit/5.,0.,1.));}}
+  gl_FragColor=vec4(s2(c),1.);}`,depthTest:false,depthWrite:false});
+const pS=new THREE.Scene(),pC=new THREE.Camera();{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2));const m=new THREE.Mesh(g,post);m.frustumCulled=false;pS.add(m)}
+// 2つの家をつなぐ道すじ:奥行きに差があるときは、斜めではなく途中で曲がる。道すじを長さで等分して切れ端を置く
+function pathPts(D,Z,mode,r){const A=[-D/2,-Z/2],B=[D/2,Z/2];let P;
+  if(mode==='line'||Math.abs(Z)<.01)P=[A,B];else if(mode==='zx')P=[A,[A[0],B[1]],B];else if(mode==='mid')P=[A,[0,A[1]],[0,B[1]],B];else P=[A,[B[0],A[1]],B];
+  if(r<=0||P.length<3)return P;const out=[P[0]];for(let i=1;i<P.length-1;i++){const p=P[i],a=P[i-1],c=P[i+1],da=Math.hypot(p[0]-a[0],p[1]-a[1]),dc=Math.hypot(c[0]-p[0],c[1]-p[1]),rr=Math.min(r,da/2,dc/2);
+    const u=[(a[0]-p[0])/da,(a[1]-p[1])/da],v=[(c[0]-p[0])/dc,(c[1]-p[1])/dc],s0=[p[0]+u[0]*rr,p[1]+u[1]*rr],s1=[p[0]+v[0]*rr,p[1]+v[1]*rr];
+    for(let j=0;j<=12;j++){const t=j/12,q=(1-t)*(1-t),w=2*(1-t)*t,e=t*t;out.push([q*s0[0]+w*p[0]+e*s1[0],q*s0[1]+w*p[1]+e*s1[1]])}}out.push(P[P.length-1]);return out}
+// まん中の切れ端の形:家の三角形を、切り口のまわり(s が a〜b の間)だけに切りそろえる。切れ端の幅が広がったときだけ作り直す
+function clipSlab(g,a,b){const X0=U.uX0.value,W=U.uW.value,keys=Object.keys(g.attributes),A=keys.map(k=>g.attributes[k]),out=keys.map(()=>[]);const n=g.attributes.position.count,pi=keys.indexOf('position');
+  const vtx=i=>A.map(at=>{const r=[];for(let c=0;c<at.itemSize;c++)r.push(at.array[i*at.itemSize+c]);return r});
+  const sv=v=>(v[pi][0]-X0)/W,lerp=(p,q,t)=>p.map((r,j)=>r.map((x,c)=>x+(q[j][c]-x)*t));
+  const cut=(P,f)=>{const R=[];for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],fp=f(p),fq=f(q);if(fp>=0)R.push(p);if((fp>=0)!==(fq>=0))R.push(lerp(p,q,fp/(fp-fq)))}return R};
+  for(let i=0;i+2<n;i+=3){let P=[vtx(i),vtx(i+1),vtx(i+2)];const ss=P.map(sv);if(Math.max(...ss)<a||Math.min(...ss)>b)continue;
+    P=cut(P,v=>sv(v)-a);if(P.length<3)continue;P=cut(P,v=>b-sv(v));if(P.length<3)continue;
+    for(let t=1;t<P.length-1;t++)for(const v of [P[0],P[t],P[t+1]])v.forEach((r,j)=>out[j].push(...r))}
+  return keys.map((k,j)=>[k,new THREE.Float32BufferAttribute(out[j],A[j].itemSize)])}
+function slabUpd(c0,amp,hw){const need=hw+amp;if(c0-need>=SLAB.a&&c0+need<=SLAB.b&&need>(SLAB.b-SLAB.a)/2/3)return;const _t=performance.now();window.__prof=window.__prof||{n:0,ms:0,tris:0};const w=Math.max(.005,need*1.5);SLAB={a:c0-w,b:c0+w};
+  for(const S of SRC){const g=S.mm.geometry;for(const [k,at] of clipSlab(S.g,SLAB.a,SLAB.b))g.setAttribute(k,at)}window.__prof.n++;window.__prof.ms+=performance.now()-_t;window.__prof.w=SLAB.b-SLAB.a}
+let DSEQ=null;
+function slices(ms){const D=DSEQ!=null?DSEQ:$v('oD'),Z=$v('oZ'),c0=$v('oC'),amp=$v('oA'),fr=$v('oF');
+  // 切れ端の数は、分離し終えたときの距離で決める(盤の上と同じく、間隔がいつも同じに見える)
+  const N=Math.max(2,Math.min(MAXN,Math.round(DMF/(U.uW.value*$v('oN')))));
+  const pts=pathPts(D,Z,$('oBend').value,$v('oBr')),cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const L=cum[cum.length-1]||1;
+  const at=d=>{let j=1;while(j<cum.length-1&&cum[j]<d)j++;const t=(d-cum[j-1])/((cum[j]-cum[j-1])||1);return[pts[j-1][0]+(pts[j][0]-pts[j-1][0])*t,pts[j-1][1]+(pts[j][1]-pts[j-1][1])*t]};
+  {const p0=at(0),p1=at(L);SLE.set([p0[0],p0[1],0,c0,p1[0],p1[1],1,c0])}
+  for(let i=1;i<N;i++){const k=i/N,c=c0+amp*Math.sin(6.2832*k*fr+ms/1000*.6),p=at(k*L);SL.set([p[0],p[1],k,c],(i-1)*4)}
+  for(const a of slAttrs)a.needsUpdate=true;
+  U.uTilt.value=$v('oT');U.uHw.value=L/(2*N*U.uW.value)*1.03;slabUpd(c0,amp+Math.abs(U.uTilt.value),U.uHw.value);
+  {const o=$v('oMa');for(const m of MIDM)m.opacity=o}
+  // 距離がまだ0のうちは、まん中の切れ端は出さない(両端の家だけ)
+  for(const S of SRC)S.mm.geometry.instanceCount=L>.01?N-1:0;baseA.position.set(-D/2,0,-Z/2);baseB.position.set(D/2,0,Z/2)}
+let fpsT=0,fpsN=0,T0=null,sent=false;
+const sm=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+// スタート演出:家だけ → 左右に同一視の分離 → 手前をフィルムが波のように流れる → (親のページ)右からタイムライン
+// 進み:0〜1.2 家だけ(濃いグレーの背景) → 分離(SPLIT 秒) → t1:地面・海・土台が出る → フィルムが手前から奥へ流れる → カメラが勢いよく上がって雲の上へ → 親のページへ
+let t1=1.2+SPLIT,ws=null;
+function stepSeq(){const now=performance.now()/1000;if(!house){[...$('dots').children].forEach((d,i)=>{d.style.opacity=.3+.7*Math.max(0,Math.sin((now*2.2-i*.45)*Math.PI))**2;d.style.background='#e9e4d4'});return}const s=T0==null?0:(window.__hold!=null?window.__hold:now-T0); // 始まるまでは s=0(家だけ)のまま
+  [...$('dots').children].forEach((d,i)=>{d.style.opacity=.3+.7*Math.max(0,Math.sin((now*2.2-i*.45)*Math.PI))**2;d.style.background='#e9e4d4'});$('dots').style.opacity=(T0==null||s<1.2)?1:0;
+  // 分離:カメラは引かない。2つの家が画面の中におさまる開き具合まで
+  const hw=dist*Math.tan(cam.fov*Math.PI/360)*cam.aspect,Dm=Math.max(20,2*hw*.8-U.uW.value);DMF=Dm;const k=sm((s-1.2)/SPLIT);DSEQ=Dm*k; // つまみ(1きざみ)を通すと動きが段々になるので、値をそのまま使う
+  post.uniforms.uOn.value=sm((s-1.05)/.5);LX=U.uX0.value+U.uW.value/2;
+  // 海・地面・土台は出さない(いったん)
+  ground.visible=false;water.visible=false;for(const b of [baseA,baseB])b.visible=false;
+  // カメラ:分離で引き、フィルムが通りすぎたら勢いよく上がる(雲の上へ)
+  const rk=0; // (いったんやめ)Math.pow(Math.max(0,Math.min(1,(s-(t1+.9))/.9)),2.4)
+  dist=78+280*rk;pol=.16+1.2*rk;
+  cloud.visible=rk>0;post.uniforms.uOn.value*=1-Math.min(1,rk*1.6); // 上がり始めたら同一視の緑はおさめる
+  CLD.uniforms.uT.value=s;CLD.uniforms.uAl.value=Math.min(1,rk*2.2);CLD.uniforms.uOpen.value=0;CLD.uniforms.uFill.value=1;
+  if(s>t1+.9&&!sent){sent=true;parent.postMessage({start:'out'},'*')}}
+// フィルムの帯:手前を、左下から波のようにうねって右上へ流れていく
+const rscene=new THREE.Scene(),RN=220;const rcv=document.createElement('canvas'),PW=320,PH=Math.round(320*194/220);rcv.width=PW*5;rcv.height=PH;const rcx=rcv.getContext('2d');
+const rtex=new THREE.CanvasTexture(rcv);rtex.colorSpace=THREE.NoColorSpace;rtex.wrapS=THREE.RepeatWrapping;rtex.anisotropy=4;
+{const inks=['#e2702a','#73919f','#73919f','#e2702a','#73919f'];for(let i=0;i<5;i++){const x0=i*PW,k=PW/220;rcx.fillStyle=inks[i];rcx.fillRect(x0,0,PW,PH);
+   rcx.clearRect(x0,22*k,PW,150*k);rcx.fillStyle='#1b1411';rcx.fillRect(x0,22*k,3*k,150*k);rcx.fillRect(x0+PW-3*k,22*k,3*k,150*k);
+   rcx.fillStyle='rgba(250,247,240,.38)';rcx.fillRect(x0+3*k,22*k,PW-6*k,150*k);
+   for(let l=0;l<220;l+=12){rcx.clearRect(x0+(l+2.6)*k,6.6*k,6.8*k,8.8*k);rcx.clearRect(x0+(l+2.6)*k,(194-15.4)*k,6.8*k,8.8*k)}}rtex.needsUpdate=true}
+const rgeo=new THREE.BufferGeometry(),rpos=new Float32Array((RN+1)*6),ruv=new Float32Array((RN+1)*4),ridx=[];for(let i=0;i<RN;i++){const a=i*2;ridx.push(a,a+2,a+1,a+1,a+2,a+3)}
+rgeo.setAttribute('position',new THREE.BufferAttribute(rpos,3));rgeo.setAttribute('uv',new THREE.BufferAttribute(ruv,2));rgeo.setIndex(ridx);
+const rmesh=new THREE.Mesh(rgeo,new THREE.MeshBasicMaterial({map:rtex,side:THREE.DoubleSide,transparent:true,depthWrite:false,toneMapped:false}));rmesh.frustumCulled=false;rmesh.visible=false;const rgrp=new THREE.Group();rgrp.matrixAutoUpdate=false;rgrp.add(rmesh);rscene.add(rgrp);
+const rcurve=new THREE.CatmullRomCurve3([[-9,-7,-6],[-6,-2.5,-14],[2,1,-26],[10,-3,-44],[2,-6,-70],[-14,2,-100],[-8,10,-150],[16,6,-210],[30,-6,-290],[10,4,-390],[-20,14,-520]].map(p=>new THREE.Vector3(...p)));
+const RCL=rcurve.getLength(),RLEN=RCL*.5,RW=3.4,RFW=RW*220/194;
+function ribbon(e){if(e<0||e>3.2){rmesh.visible=false;return}rmesh.visible=true;const head=(e/2.7)*(1+RLEN/RCL),tc=new THREE.Vector3(0,0,0);rgrp.matrix.copy(cam.matrixWorld);
+  for(let i=0;i<=RN;i++){const d=i/RN*RLEN,p=Math.max(0,Math.min(1,head-d/RCL)),q=rcurve.getPointAt(p),T=rcurve.getTangentAt(p),toC=tc.clone().sub(q).normalize(),Wv=new THREE.Vector3().crossVectors(T,toC).normalize(),Nv=new THREE.Vector3().crossVectors(Wv,T).normalize();
+    const tw=.45*Math.sin(p*9.0+1.0),w=Wv.multiplyScalar(Math.cos(tw)).addScaledVector(Nv,Math.sin(tw)).multiplyScalar(RW/2);
+    rpos.set([q.x-w.x,q.y-w.y,q.z-w.z,q.x+w.x,q.y+w.y,q.z+w.z],i*6);const u=-d/(RFW*5);ruv.set([u,0,u,1],i*4)}
+  rgeo.attributes.position.needsUpdate=true;rgeo.attributes.uv.needsUpdate=true}
+// 重さの調べ用の表示(左下):1秒ごとの コマ数/いちばん長いコマの間/このページの処理時間/描画サイズ/GPU名/ほかの枠の動き
+const DG={n:0,t:0,last:0,gap:0,js:0,gpu:'?',others:'?'};try{const gl=R.getContext(),e=gl.getExtension('WEBGL_debug_renderer_info');DG.gpu=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}catch(e){}
+function diag(ms,js){DG.n++;DG.js+=js;if(DG.last)DG.gap=Math.max(DG.gap,ms-DG.last);DG.last=ms;if(ms-DG.t<1000)return;
+  let ot='';try{const pd=parent.document;for(const id of ['old','simpsrc']){const w=pd.getElementById(id)&&pd.getElementById(id).contentWindow;ot+=id+':'+(w?(w.__raf0?'停止':'動いてる'):'なし')+' '}}catch(e){ot='(親なし)'}
+  const v=R.getDrawingBufferSize(new THREE.Vector2());
+  $('diag').textContent=`${Math.round(DG.n*1000/(ms-DG.t))} fps / 最長 ${Math.round(DG.gap)}ms / 処理 ${(DG.js/DG.n).toFixed(1)}ms\n${v.x}x${v.y} (dpr ${devicePixelRatio})\n${DG.gpu}\n${ot}`;DG.n=0;DG.t=ms;DG.gap=0;DG.js=0}
+(function loop(ms){ms=ms||0;const _j0=performance.now();stepSeq();place();cam.updateMatrixWorld();const v=R.getDrawingBufferSize(new THREE.Vector2());for(const r of [RT,RM,RB])if(r.width!==v.x||r.height!==v.y)r.setSize(v.x,v.y);
+  if(house){slices(ms);
+    // 1) 絵
+    R.setRenderTarget(RT);R.render(scene,cam);
+    // 2) 後ろの景色(家なし):ウランガラスで透かす用
+    // (軽くするため)家なしの景色は描かない。ガラスの透けは背景の色で代わりにする
+    // 3) つなぎ目の量:土台は黒(深さだけ)、家の切れ端は MK
+    R.setRenderTarget(RM);R.setClearColor(0x000000,0);scene.background=null;ground.visible=false;house.visible=false;const wv0=water.visible,cl0=cloud.visible;water.visible=false;cloud.visible=cl0&&CLD.uniforms.uAl.value>.6; // 雲が濃くなったら、雲の下の家の緑は出さない
+    scene.overrideMaterial=BLK;R.render(scene,cam); // ここで下書きを消してから描く(これが抜けると前のコマの緑が残る)
+    R.autoClear=false;house.visible=true;baseA.visible=baseB.visible=false;cloud.visible=false;scene.overrideMaterial=MK;MK.uniforms.uG0.value=$v('oG0');MK.uniforms.uG1.value=Math.max($v('oG1'),$v('oG0')+.01);R.render(scene,cam);
+    R.autoClear=true;R.setClearColor(0x000000,1);scene.overrideMaterial=null;baseA.visible=baseB.visible=false;ground.visible=false;water.visible=wv0;cloud.visible=cl0;scene.background=BG;
+    const P=post.uniforms;P.t.value=RT.texture;P.m.value=RM.texture;P.b.value=RB.texture;P.uPx.value.set(1/v.x,1/v.y);P.uRes.value.set(v.x,v.y);P.uCA.value=$v('oCA')*R.getPixelRatio();P.uDot.value=$v('oDot')*R.getPixelRatio();P.uSt.value=$v('oSt');
+    P.uGC.value.set($('oGc').value).convertSRGBToLinear();P.uGl.value=$v('oGl');P.uU.value=$v('oU');P.uOLw.value=3.2*R.getPixelRatio();P.uBG.value.copy(scene.background||BG);P.uUC.value.set($('oUc').value).convertSRGBToLinear();P.uUt.value=$v('oUt');P.uUg.value=$v('oUg');P.uUm.value=$v('oUm');P.uUMC.value.set($('oUmc').value).convertSRGBToLinear();P.uUr.value=$v('oUr');P.uUw.value=$v('oUw')*R.getPixelRatio();P.uT.value=ms/1000;P.uW.value=$v('oW');P.uWC.value.set($('oWc').value).convertSRGBToLinear();P.uWw.value=$v('oWw')*R.getPixelRatio();P.uWs.value=$v('oWs');P.uWj.value=$v('oWj');P.uWa.value=$v('oWa')*Math.PI/180;P.uWg.value=$v('oWg');
+    R.setRenderTarget(null);R.render(pS,pC);
+  }else{R.setRenderTarget(null);R.render(scene,cam)}
+  diag(ms,performance.now()-_j0);fpsN++;if(ms-fpsT>1000){$('fps').textContent=Math.round(fpsN*1000/(ms-fpsT))+' fps';fpsT=ms;fpsN=0}
+  requestAnimationFrame(loop)})();
+window.__ok=()=>!!house;window.__dbgS={get house(){return house},get scene(){return scene},get cam(){return cam},get post(){return post}};window.__T0=()=>T0;
+</script>
+</body>
+</html>

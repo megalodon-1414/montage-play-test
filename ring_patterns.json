@@ -1,0 +1,7519 @@
+{
+ "made": "2026-12-09T13:49:35.571Z",
+ "note": "まわりの区画の模様の一覧(design/86 §6)。cells[j][i]、i:−x→+x、j:+z→−z。example.rot=元の向きの部品を +90° まわす回数",
+ "orders": 8621,
+ "ringTiles": 202589,
+ "patterns": [
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 52606,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/none,bld,bld,bld,bld/none,none,bld,bld,bld",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "bld"
+    ]
+   ],
+   "count": 19213,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA"
+    ],
+    "x": 2,
+    "y": -1,
+    "rot": 2
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ]
+   ],
+   "count": 18278,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC",
+     "rBank"
+    ],
+    "x": 0,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/none,bld,bld,bld,walk/none,none,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 15582,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA"
+    ],
+    "x": 0,
+    "y": -1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,none/bld,bld,bld,none,none",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 10283,
+   "example": {
+    "stage": "まっすぐの通り",
+    "order": [
+     "wCornerA",
+     "rStreet"
+    ],
+    "x": 0,
+    "y": 2,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|none,none,bld,bld,walk/none,bld,bld,bld,walk/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 10105,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA"
+    ],
+    "x": 2,
+    "y": 0,
+    "rot": 2
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 9548,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB"
+    ],
+    "x": 2,
+    "y": 0,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/none,bld,bld,bld,bld/none,none,bld,bld,bld",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "bld"
+    ]
+   ],
+   "count": 7486,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC",
+     "rBank"
+    ],
+    "x": -3,
+    "y": -1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 7395,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "rBank"
+    ],
+    "x": -1,
+    "y": 2,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|bld,bld,walk,road,road/bld,bld,walk,road,road/bld,bld,walk,road,road/bld,bld,walk,road,road/walk,walk,walk,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 5595,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC",
+     "rBank"
+    ],
+    "x": -3,
+    "y": 0,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,none,none/bld,bld,bld,bld,none/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 4987,
+   "example": {
+    "stage": "まっすぐの通り",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC",
+     "rStreet"
+    ],
+    "x": -2,
+    "y": -1,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/bld,bld,bld,bld,bld",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ]
+   ],
+   "count": 4877,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rStreet",
+     "rStore",
+     "rPlaza"
+    ],
+    "x": 1,
+    "y": 2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 4436,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rStreet",
+     "rPlaza",
+     "rBank"
+    ],
+    "x": 1,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|none,none,bld,bld,walk/none,bld,bld,bld,walk/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 4209,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "rBank"
+    ],
+    "x": -3,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 3990,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC",
+     "rBank"
+    ],
+    "x": -2,
+    "y": -1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/road,road,road,road,cross/median,median,median,median,walk/road,road,road,road,cross/bld,bld,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "cross"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "cross"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 3808,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC",
+     "rBank"
+    ],
+    "x": -1,
+    "y": -1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|none,none,walk,road,road/none,bld,walk,road,road/bld,bld,walk,road,road/bld,bld,walk,road,road/walk,walk,walk,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 2552,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC_n",
+     "wTrack",
+     "rBank_n"
+    ],
+    "x": -3,
+    "y": -6,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 2194,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "clock",
+     "rBank_n",
+     "wTrack"
+    ],
+    "x": -4,
+    "y": -2,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/road,road,road,road,cross/median,median,median,median,walk/road,road,road,road,cross/bld,bld,bld,bld,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "cross"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "cross"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 2179,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "rBank",
+     "wCornerC"
+    ],
+    "x": -2,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 1566,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rStreet",
+     "rStore",
+     "rPlaza"
+    ],
+    "x": 0,
+    "y": 4,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/bld,bld,bld,bld,bld",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ]
+   ],
+   "count": 1355,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rPlaza",
+     "rBank",
+     "rStore",
+     "rStreet"
+    ],
+    "x": -2,
+    "y": 0,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/none,bld,bld,bld,none/none,none,bld,none,none",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 1115,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "rBank"
+    ],
+    "x": 0,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ]
+   ],
+   "count": 984,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "rTowerB",
+     "cLongL"
+    ],
+    "x": 6,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/none,bld,bld,bld,none/none,none,bld,none,none",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 846,
+   "example": {
+    "stage": "画面の向き",
+    "order": [
+     "wCornerA",
+     "wTowardL",
+     "wInsideL",
+     "wAwayL"
+    ],
+    "x": -2,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,none,none/bld,bld,bld,bld,none/bld,bld,bld,bld,bld/bld,bld,bld,bld,none/walk,bld,bld,none,none",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 786,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC"
+    ],
+    "x": -1,
+    "y": 2,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,none/bld,bld,bld,none,none",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 691,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "rTowerB",
+     "cLongL"
+    ],
+    "x": 7,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,road,road,road,road/bld,road,median,median,median/bld,road,median,road,road/bld,road,median,road,bld",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ]
+   ],
+   "count": 352,
+   "example": {
+    "stage": "角を曲がって帰る",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC",
+     "rBank"
+    ],
+    "x": -1,
+    "y": 1,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,none,none/bld,bld,bld,bld,none/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 345,
+   "example": {
+    "stage": "公園を回る",
+    "order": [
+     "wCornerA",
+     "rPlaza"
+    ],
+    "x": -1,
+    "y": 2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|none,none,walk,walk,walk/none,road,road,road,road/walk,walk,walk,walk,walk/road,road,road,road,road/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "none",
+     "none",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 287,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC_n",
+     "clock",
+     "clock",
+     "rBank_n"
+    ],
+    "x": -1,
+    "y": -2,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|none,none,bld,bld,walk/none,bld,bld,bld,walk/bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 278,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA"
+    ],
+    "x": 1,
+    "y": 5,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,none,none/bld,bld,bld,bld,none/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 272,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "wCornerA",
+     "rLookX",
+     "rDoorX",
+     "wRightA",
+     "wFaceRoad"
+    ],
+    "x": -1,
+    "y": -2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk",
+   "env": "city",
+   "cells": [
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 267,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rStreet",
+     "rPlaza",
+     "rStore"
+    ],
+    "x": 3,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,walk,road,road/bld,bld,walk,road,road/bld,bld,walk,road,road/none,bld,walk,road,road/none,none,walk,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "none",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 250,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "rDoorX",
+     "wCornerA",
+     "wFaceRoad",
+     "wRightA"
+    ],
+    "x": -1,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,walk,walk,walk,walk/none,road,road,road,road/none,none,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "none",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 240,
+   "example": {
+    "stage": "まっすぐの通り",
+    "order": [
+     "rStreet",
+     "wCornerA",
+     "wCornerB",
+     "wCornerC"
+    ],
+    "x": 0,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/none,bld,bld,bld,none/none,none,bld,none,none",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 238,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerA",
+     "wCornerC_n",
+     "wCornerB",
+     "rBank_n"
+    ],
+    "x": -2,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 214,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore"
+    ],
+    "x": 0,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/bld,road,road,road,road/bld,road,median,median,median/bld,road,median,road,road/bld,road,median,road,bld",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ]
+   ],
+   "count": 214,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rStreet",
+     "rBank",
+     "rStore",
+     "rPlaza"
+    ],
+    "x": 3,
+    "y": 2,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/none,bld,bld,bld,walk/none,none,bld,bld,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 178,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rStreet",
+     "rStore",
+     "rPlaza"
+    ],
+    "x": 0,
+    "y": 3,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|none,none,walk,road,walk/none,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "none",
+     "none",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 164,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStreet",
+     "rStore"
+    ],
+    "x": 0,
+    "y": 1,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|bld,bld,walk,road,road/bld,bld,walk,road,road/bld,bld,walk,road,road/none,bld,walk,road,road/none,none,walk,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "none",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 162,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cCornerA",
+     "rTowerB"
+    ],
+    "x": -1,
+    "y": 4,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/bld,bld,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 132,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "cCornerA",
+     "rTowerA",
+     "cCornerA",
+     "cCornerA",
+     "cLongL",
+     "rTowerB"
+    ],
+    "x": 1,
+    "y": 1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|road,road,road,road,road/road,road,road,road,road/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 126,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerA",
+     "clock",
+     "wCornerB",
+     "rBank_n",
+     "wTrack",
+     "wCornerC_n",
+     "clock"
+    ],
+    "x": -7,
+    "y": 1,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 112,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "wRightA",
+     "rDoorX"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,none,none/bld,bld,bld,bld,none/bld,bld,bld,bld,bld/bld,bld,bld,bld,none/walk,bld,bld,none,none",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 108,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cLongL",
+     "cCornerA",
+     "rTowerB",
+     "cCornerA",
+     "cCornerA"
+    ],
+    "x": -2,
+    "y": 1,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,road,median,road,bld/road,road,median,road,road/median,road,median,road,median/road,road,median,road,road/bld,road,median,road,bld",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "road",
+     "median",
+     "road",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ]
+   ],
+   "count": 100,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rStreet",
+     "rStore",
+     "rPlaza"
+    ],
+    "x": 1,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/none,bld,bld,bld,none/none,none,bld,none,none",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 96,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rPlaza",
+     "rBank",
+     "rStreet",
+     "rStore"
+    ],
+    "x": 0,
+    "y": -3,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|none,none,bld,bld,walk/none,bld,bld,bld,walk/bld,bld,bld,bld,walk/none,bld,bld,bld,walk/none,none,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 93,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "rDoorX",
+     "wRightA",
+     "wFaceRoad",
+     "wCornerA"
+    ],
+    "x": 1,
+    "y": 3,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 91,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "rTowerB",
+     "cLongL",
+     "cCornerA",
+     "cCornerA"
+    ],
+    "x": 7,
+    "y": 2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/walk,bld,bld,bld,bld",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ]
+   ],
+   "count": 90,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "rBank_n",
+     "clock",
+     "wCornerC_n",
+     "clock",
+     "wTrack"
+    ],
+    "x": -3,
+    "y": -1,
+    "rot": 2
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 80,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStreet",
+     "rStore"
+    ],
+    "x": 1,
+    "y": 3,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 72,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerA",
+     "wCornerC_n",
+     "wCornerB",
+     "rBank_n",
+     "clock",
+     "clock",
+     "wTrack"
+    ],
+    "x": -2,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,road,median,road,walk/bld,road,median,road,bld/bld,road,median,road,bld/bld,road,median,road,bld/walk,cross,walk,cross,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "walk",
+     "cross",
+     "walk",
+     "cross",
+     "walk"
+    ]
+   ],
+   "count": 72,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerC_n",
+     "wCornerA",
+     "wCornerB",
+     "rBank_n",
+     "wTrack",
+     "clock",
+     "clock"
+    ],
+    "x": 0,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,none,none/bld,bld,bld,bld,none/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 68,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "rTowerB",
+     "cCornerA",
+     "cLongL"
+    ],
+    "x": 4,
+    "y": 5,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|road,road,road,road,road/road,road,road,road,road/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk",
+   "env": "city",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 66,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rStreet",
+     "rPlaza",
+     "rStore"
+    ],
+    "x": 3,
+    "y": 0,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,bld/road,road,road,road,none/road,road,road,none,none",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "none"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 62,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerC_n",
+     "rBank_n",
+     "clock",
+     "clock",
+     "wCornerA",
+     "wCornerB",
+     "wTrack"
+    ],
+    "x": -2,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|road,road,road,road,road/road,road,road,road,road/walk,walk,walk,walk,walk/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 51,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rStreet",
+     "rBank",
+     "rPlaza",
+     "rStore"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,walk,road,road/bld,bld,walk,road,road/walk,walk,walk,road,road/road,road,road,road,road/road,road,road,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 46,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "rTowerB",
+     "cCornerA",
+     "cLongL",
+     "cCornerA",
+     "cCornerA"
+    ],
+    "x": 1,
+    "y": 4,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|bld,road,median,road,walk/bld,road,median,road,walk/walk,cross,walk,cross,walk/road,road,median,road,road/road,road,median,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "cross",
+     "walk",
+     "cross",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 44,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore",
+     "rStreet"
+    ],
+    "x": 3,
+    "y": 0,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 44,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore",
+     "rStreet"
+    ],
+    "x": 3,
+    "y": 3,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|road,road,road,road,road/road,road,road,road,road/walk,walk,walk,walk,walk/walk,bld,bld,bld,walk/walk,bld,bld,bld,walk",
+   "env": "city",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 42,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "rTowerB",
+     "cCornerA",
+     "cCornerA"
+    ],
+    "x": 6,
+    "y": 2,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,walk,road,road/bld,bld,walk,road,road/walk,walk,walk,road,road/road,road,road,road,road/road,road,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 41,
+   "example": {
+    "stage": "画面の向き",
+    "order": [
+     "wTowardL",
+     "wAwayL",
+     "wCornerA",
+     "wInsideL"
+    ],
+    "x": 1,
+    "y": 0,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|none,none,bld,bld,walk/none,bld,bld,bld,walk/bld,bld,bld,bld,walk/none,bld,bld,bld,walk/none,none,bld,bld,walk",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 38,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStreet",
+     "rStore"
+    ],
+    "x": 4,
+    "y": -2,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 37,
+   "example": {
+    "stage": "画面の向き",
+    "order": [
+     "wTowardL",
+     "wAwayL",
+     "wCornerA",
+     "wInsideL"
+    ],
+    "x": 0,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|none,none,walk,walk,walk/none,road,road,road,road/walk,walk,walk,walk,walk/road,road,road,road,road/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 32,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore",
+     "rStreet"
+    ],
+    "x": 3,
+    "y": -1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|road,road,road,road,road/road,road,road,road,road/walk,walk,walk,walk,walk/road,road,road,road,road/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 32,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "rBank_n",
+     "clock",
+     "wTrack",
+     "wCornerA",
+     "wCornerB",
+     "clock",
+     "wCornerC_n"
+    ],
+    "x": 1,
+    "y": 1,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 31,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore"
+    ],
+    "x": 3,
+    "y": 2,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/bld,bld,bld,bld,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 28,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rStreet",
+     "rPlaza",
+     "rBank"
+    ],
+    "x": 3,
+    "y": 2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|road,road,road,road,road/road,road,road,road,road/walk,walk,walk,walk,walk/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 28,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cLongL",
+     "rTowerB"
+    ],
+    "x": 4,
+    "y": 5,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|road,road,road,road,road/road,road,road,road,road/walk,walk,walk,walk,walk/walk,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 25,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "wCornerA",
+     "wRightA",
+     "rDoorX"
+    ],
+    "x": 3,
+    "y": 0,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,bld,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 24,
+   "example": {
+    "stage": "画面の向き",
+    "order": [
+     "wInsideL",
+     "wTowardL"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|walk,bld,bld,bld,walk/walk,bld,bld,bld,walk/walk,bld,bld,bld,walk/walk,bld,bld,bld,walk/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 24,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "wRightA",
+     "rDoorX",
+     "wFaceRoad",
+     "wCornerA"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,road,median,road,walk/bld,road,median,road,walk/walk,cross,walk,cross,walk/road,road,median,road,road/road,road,median,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "cross",
+     "walk",
+     "cross",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 24,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "cLongL",
+     "rTowerA",
+     "rTowerB",
+     "cCornerA",
+     "cCornerA",
+     "cCornerA"
+    ],
+    "x": 0,
+    "y": 1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/road,road,road,road,cross/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "cross"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 22,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "rBank_n",
+     "clock",
+     "wCornerA",
+     "wCornerC_n",
+     "wCornerB"
+    ],
+    "x": 0,
+    "y": 3,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,none,none/bld,bld,bld,bld,none/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,bld,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 20,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "wCornerA",
+     "wRightA",
+     "rDoorX",
+     "wFaceRoad"
+    ],
+    "x": 3,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,bld/road,road,road,road,none/road,road,road,none,none",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "none"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 18,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cCornerA",
+     "cCornerA",
+     "cCornerA",
+     "cLongL"
+    ],
+    "x": 5,
+    "y": -2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/road,road,road,road,bld/median,median,median,road,bld/road,road,median,road,bld/walk,road,median,road,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "bld"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "walk",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 18,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "rBank_n",
+     "wCornerA",
+     "wCornerB",
+     "wCornerC_n",
+     "wTrack",
+     "clock",
+     "clock"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/walk,bld,bld,bld,bld",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ]
+   ],
+   "count": 16,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStreet",
+     "rStore"
+    ],
+    "x": 1,
+    "y": -2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/road,road,road,road,bld/median,median,median,road,bld/road,road,median,road,bld/walk,cross,median,cross,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "bld"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "walk",
+     "cross",
+     "median",
+     "cross",
+     "walk"
+    ]
+   ],
+   "count": 16,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cCornerA",
+     "cCornerA",
+     "cCornerA",
+     "rTowerB",
+     "cLongL"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,walk,road,road/bld,bld,walk,road,road/bld,bld,walk,road,road/bld,bld,walk,road,road/walk,bld,walk,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 16,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wTrack",
+     "wCornerA",
+     "wCornerC_n",
+     "rBank_n",
+     "clock",
+     "wCornerB"
+    ],
+    "x": 5,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/road,road,road,road,cross/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "cross"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 15,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore"
+    ],
+    "x": 1,
+    "y": 1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|none,none,walk,road,walk/none,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 14,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore",
+     "rStreet"
+    ],
+    "x": 3,
+    "y": 5,
+    "rot": 2
+   }
+  },
+  {
+   "key": "wood|none,none,road,road,road/none,road,road,road,road/bld,walk,walk,walk,walk/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "none",
+     "none",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 14,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStreet",
+     "rStore"
+    ],
+    "x": 0,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|road,road,median,road,road/road,road,median,road,road/walk,cross,walk,cross,walk/bld,road,median,road,walk/walk,cross,walk,cross,walk",
+   "env": "city",
+   "cells": [
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "cross",
+     "walk",
+     "cross",
+     "walk"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "cross",
+     "walk",
+     "cross",
+     "walk"
+    ]
+   ],
+   "count": 14,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStreet",
+     "rStore"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,walk,road,road/bld,bld,walk,road,road/bld,bld,walk,road,road/none,bld,walk,road,none/none,none,bld,none,none",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "bld",
+     "walk",
+     "road",
+     "none"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 14,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "wCornerA",
+     "rDoorX",
+     "wFaceRoad",
+     "wRightA"
+    ],
+    "x": 4,
+    "y": 0,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|road,road,road,road,road/road,road,road,road,road/road,road,walk,walk,walk/road,road,walk,bld,bld/road,road,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 14,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "rTowerB",
+     "cCornerA",
+     "cLongL",
+     "cCornerA"
+    ],
+    "x": 4,
+    "y": 5,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,none,none/bld,bld,bld,bld,none/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,bld,bld,bld,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 14,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wTrack",
+     "rBank_n",
+     "wCornerA",
+     "wCornerB",
+     "clock",
+     "wCornerC_n"
+    ],
+    "x": 7,
+    "y": 1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|bld,road,walk,road,road/bld,road,walk,road,road/bld,road,walk,road,road/bld,road,walk,road,road/walk,cross,walk,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "road",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "cross",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 13,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore"
+    ],
+    "x": 0,
+    "y": 2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|bld,bld,walk,road,road/road,road,cross,road,road/median,median,walk,median,median/road,road,cross,road,road/walk,walk,walk,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "cross",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "walk",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "cross",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 12,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore",
+     "rStreet"
+    ],
+    "x": 3,
+    "y": 4,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 12,
+   "example": {
+    "stage": "移動撮影",
+    "order": [
+     "rBank",
+     "wCornerA",
+     "wCornerB",
+     "wCornerC",
+     "wTrack"
+    ],
+    "x": 3,
+    "y": 2,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|road,road,road,road,road/road,road,road,road,road/road,road,walk,walk,walk/road,road,walk,bld,walk/road,road,walk,bld,walk",
+   "env": "city",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 10,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rStreet",
+     "rPlaza",
+     "rBank",
+     "rStore"
+    ],
+    "x": 6,
+    "y": -1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,none/walk,bld,bld,none,none",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "none"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ]
+   ],
+   "count": 10,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "rDoorX",
+     "wRightA",
+     "wCornerA"
+    ],
+    "x": 0,
+    "y": 1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|road,road,road,road,road/road,road,road,road,road/road,road,walk,walk,walk/road,road,walk,bld,walk/road,road,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 10,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cLongL",
+     "cCornerA",
+     "cCornerA",
+     "rTowerB"
+    ],
+    "x": 3,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/bld,bld,bld,bld,bld/bld,walk,walk,walk,walk/none,road,road,road,road/none,none,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "none",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 10,
+   "example": {
+    "stage": "移動撮影",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "wCornerC",
+     "wTrack",
+     "rBank"
+    ],
+    "x": 2,
+    "y": -1,
+    "rot": 2
+   }
+  },
+  {
+   "key": "wood|bld,road,median,road,bld/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/walk,cross,walk,cross,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "cross",
+     "walk",
+     "cross",
+     "walk"
+    ]
+   ],
+   "count": 8,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStreet",
+     "rStore"
+    ],
+    "x": 1,
+    "y": 1,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,walk,walk,walk/bld,bld,walk,road,road/bld,bld,walk,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 8,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "rDoorX",
+     "wCornerA",
+     "wFaceRoad",
+     "wRightA"
+    ],
+    "x": -1,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|road,road,road,road,road/road,road,road,road,road/walk,walk,walk,walk,walk/walk,bld,bld,bld,walk/walk,bld,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 8,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "wCornerA",
+     "wFaceRoad",
+     "rDoorX",
+     "wRightA"
+    ],
+    "x": 3,
+    "y": 0,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|walk,bld,bld,bld,walk/walk,bld,bld,bld,walk/walk,bld,bld,bld,walk/walk,bld,bld,bld,walk/walk,bld,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 8,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "wRightA",
+     "rDoorX",
+     "wFaceRoad",
+     "wCornerA"
+    ],
+    "x": 0,
+    "y": -1,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|none,none,bld,bld,walk/none,bld,bld,bld,walk/bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 8,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "wRightA",
+     "rLookX"
+    ],
+    "x": 0,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|road,road,road,road,road/road,road,road,road,road/road,road,road,road,road/road,road,road,road,road/road,road,road,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 8,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "rTowerB",
+     "cLongL",
+     "cCornerA",
+     "cCornerA",
+     "cCornerA"
+    ],
+    "x": 9,
+    "y": 3,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|none,none,bld,bld,walk/none,road,walk,bld,walk/road,road,walk,bld,walk/road,road,walk,bld,walk/road,road,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 8,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cCornerA",
+     "cLongL",
+     "cCornerA"
+    ],
+    "x": 1,
+    "y": 5,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,road,median,road,bld/bld,road,median,road,road/bld,road,median,median,median/bld,road,road,road,road/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "bld",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 8,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cCornerA",
+     "cCornerA",
+     "cCornerA",
+     "rTowerB",
+     "cLongL"
+    ],
+    "x": 0,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 8,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "cCornerA",
+     "cCornerA",
+     "cCornerA",
+     "rTowerA"
+    ],
+    "x": 3,
+    "y": -1,
+    "rot": 2
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 8,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerA",
+     "wCornerC_n",
+     "wCornerB",
+     "rBank_n",
+     "wTrack",
+     "clock",
+     "clock"
+    ],
+    "x": -2,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 6,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore"
+    ],
+    "x": 3,
+    "y": 1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|walk,bld,bld,bld,walk/walk,bld,bld,bld,walk/walk,bld,bld,bld,walk/walk,bld,bld,bld,walk/walk,bld,bld,bld,walk",
+   "env": "city",
+   "cells": [
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 6,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "rTowerB",
+     "cLongL",
+     "cCornerA",
+     "cCornerA"
+    ],
+    "x": 6,
+    "y": 2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|bld,road,median,road,bld/road,road,median,road,road/median,road,median,road,median/road,road,median,road,road/bld,road,median,road,bld",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "road",
+     "median",
+     "road",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ]
+   ],
+   "count": 6,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cCornerA",
+     "cCornerA",
+     "cCornerA",
+     "rTowerB",
+     "cLongL"
+    ],
+    "x": 1,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/road,road,road,road,walk/median,median,median,road,walk/road,road,median,road,walk/bld,road,median,road,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "walk"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 6,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "cLongL",
+     "rTowerA",
+     "cCornerA",
+     "cCornerA",
+     "cCornerA",
+     "rTowerB"
+    ],
+    "x": 1,
+    "y": 1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,none,none/road,road,road,road,none/median,median,median,road,bld/road,road,median,road,bld/bld,road,median,road,bld",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "none"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ]
+   ],
+   "count": 6,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerA",
+     "wCornerB",
+     "clock",
+     "rBank_n",
+     "wCornerC_n",
+     "wTrack"
+    ],
+    "x": -2,
+    "y": 0,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,road,median,road,walk/road,road,median,road,road/median,road,median,road,median/road,road,median,road,road/walk,cross,walk,cross,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "road",
+     "median",
+     "road",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "cross",
+     "walk",
+     "cross",
+     "walk"
+    ]
+   ],
+   "count": 6,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "clock",
+     "rBank_n",
+     "wCornerA",
+     "wCornerC_n",
+     "wCornerB",
+     "clock",
+     "wTrack"
+    ],
+    "x": 3,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|road,road,road,road,road/road,road,road,road,road/walk,walk,walk,walk,walk/walk,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 5,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cLongL",
+     "cCornerA",
+     "cCornerA",
+     "cCornerA"
+    ],
+    "x": 8,
+    "y": 0,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/road,road,road,road,cross/median,median,median,median,walk/road,road,road,road,cross/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "cross"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "cross"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStore",
+     "rStreet"
+    ],
+    "x": 3,
+    "y": 1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/bld,road,road,road,road/bld,road,median,median,median/bld,road,median,road,road/walk,cross,median,cross,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "cross",
+     "median",
+     "cross",
+     "walk"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rPlaza",
+     "rStreet",
+     "rStore"
+    ],
+    "x": 1,
+    "y": 4,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/road,road,road,road,bld/median,median,median,road,bld/road,road,median,road,bld/walk,cross,median,cross,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "bld"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "walk",
+     "cross",
+     "median",
+     "cross",
+     "walk"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rBank",
+     "rStreet",
+     "rPlaza",
+     "rStore"
+    ],
+    "x": 3,
+    "y": 6,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|none,none,bld,none,none/none,bld,walk,road,none/bld,bld,walk,road,road/bld,bld,walk,road,road/walk,walk,walk,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "none",
+     "bld",
+     "walk",
+     "road",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "犬の散歩",
+    "order": [
+     "rStreet",
+     "rPlaza",
+     "rBank",
+     "rStore"
+    ],
+    "x": 6,
+    "y": -2,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|none,none,bld,bld,walk/none,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "wRightA",
+     "rDoorX",
+     "wFaceRoad"
+    ],
+    "x": 0,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|none,none,road,road,road/none,road,road,road,road/road,road,road,road,road/road,road,road,road,road/road,road,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "none",
+     "none",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "rLookX",
+     "wRightA",
+     "wFaceRoad",
+     "wCornerA"
+    ],
+    "x": 0,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|none,none,bld,bld,walk/none,road,walk,bld,walk/road,road,walk,bld,walk/road,road,walk,bld,walk/road,road,walk,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "wCornerA",
+     "wRightA",
+     "rDoorX",
+     "rLookX"
+    ],
+    "x": 3,
+    "y": 0,
+    "rot": 1
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,walk,walk,walk,walk/none,road,road,road,road/none,none,road,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "none",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cLongL",
+     "cCornerA",
+     "rTowerB"
+    ],
+    "x": 3,
+    "y": 5,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|bld,road,median,road,walk/bld,road,median,road,walk/bld,road,median,road,walk/bld,road,median,road,walk/walk,cross,walk,cross,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "cross",
+     "walk",
+     "cross",
+     "walk"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "cLongL",
+     "cCornerA",
+     "cCornerA",
+     "rTowerA",
+     "rTowerB"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,none,none/bld,bld,walk,road,none/bld,bld,walk,road,road/bld,bld,walk,road,road/walk,walk,walk,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "none"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "cCornerA",
+     "rTowerA",
+     "cCornerA",
+     "cCornerA",
+     "cLongL",
+     "rTowerB"
+    ],
+    "x": -2,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|none,none,bld,none,none/none,road,walk,road,none/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "none",
+     "road",
+     "walk",
+     "road",
+     "none"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "cCornerA",
+     "cLongL",
+     "rTowerA",
+     "cCornerA",
+     "cCornerA",
+     "rTowerB"
+    ],
+    "x": -2,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/bld,bld,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "rBank_n"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|none,none,bld,none,none/none,road,walk,road,none/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "none",
+     "road",
+     "walk",
+     "road",
+     "none"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 4,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "clock",
+     "wCornerA",
+     "wCornerC_n",
+     "rBank_n",
+     "wTrack",
+     "clock",
+     "wCornerB"
+    ],
+    "x": -2,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/none,bld,bld,bld,bld/none,none,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 3,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "wCornerA",
+     "rLookX",
+     "rDoorX",
+     "wRightA"
+    ],
+    "x": 2,
+    "y": -1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|road,road,road,road,road/road,road,road,road,road/walk,walk,walk,walk,walk/walk,bld,bld,bld,bld/walk,bld,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "wCornerA",
+     "rLookX",
+     "wRightA",
+     "rDoorX",
+     "wFaceRoad"
+    ],
+    "x": 2,
+    "y": 0,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,walk,road,road/bld,bld,walk,road,road/bld,bld,walk,road,road/bld,bld,walk,road,road/walk,walk,walk,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "bld",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "wCornerA",
+     "wFaceRoad",
+     "rDoorX",
+     "rLookX",
+     "wRightA"
+    ],
+    "x": 3,
+    "y": 0,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|none,none,bld,bld,walk/none,road,walk,bld,walk/road,road,walk,walk,walk/road,road,road,road,road/road,road,road,road,road",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "walk",
+     "bld",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "rTowerA",
+     "cLongL",
+     "cCornerA",
+     "cCornerA",
+     "rTowerB"
+    ],
+    "x": 3,
+    "y": -2,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/bld,bld,bld,bld,walk/walk,bld,bld,bld,walk",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "cLongL",
+     "cCornerA",
+     "cCornerA",
+     "rTowerA",
+     "cCornerA"
+    ],
+    "x": 2,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|none,none,road,road,road/none,road,road,road,road/walk,road,walk,road,walk/walk,road,walk,road,walk/walk,road,walk,road,walk",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "none",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "塔を2か所から",
+    "order": [
+     "cCornerA",
+     "cCornerA",
+     "rTowerA",
+     "rTowerB",
+     "cLongL",
+     "cCornerA"
+    ],
+    "x": -2,
+    "y": 0,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/road,road,road,road,road/median,median,median,median,median/road,road,road,road,road/walk,bld,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "wCornerC_n",
+     "wCornerA",
+     "wCornerB",
+     "clock",
+     "rBank_n",
+     "clock",
+     "wTrack"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,bld/bld,road,road,road,road/bld,road,median,median,median/bld,road,median,road,road/bld,road,median,road,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "median",
+     "median"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "road"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "rBank_n",
+     "clock",
+     "wCornerA",
+     "wCornerB",
+     "wTrack",
+     "wCornerC_n"
+    ],
+    "x": 0,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "city|road,road,road,road,road/road,road,road,road,road/walk,walk,walk,walk,walk/road,road,road,road,road/walk,walk,walk,walk,walk",
+   "env": "city",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "rBank_n",
+     "clock",
+     "wTrack",
+     "wCornerA",
+     "wCornerB",
+     "clock",
+     "wCornerC_n"
+    ],
+    "x": 1,
+    "y": 2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|none,none,walk,road,walk/none,road,walk,road,road/walk,road,walk,road,walk/walk,road,walk,road,road/walk,road,walk,road,walk",
+   "env": "city",
+   "cells": [
+    [
+     "none",
+     "none",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "none",
+     "road",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "rBank_n",
+     "clock",
+     "clock",
+     "wCornerC_n",
+     "wCornerA",
+     "wCornerB"
+    ],
+    "x": 1,
+    "y": 3,
+    "rot": 3
+   }
+  },
+  {
+   "key": "city|bld,bld,bld,none,none/road,road,road,road,none/median,median,median,road,bld/road,road,median,road,bld/bld,road,median,road,bld",
+   "env": "city",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "none",
+     "none"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "none"
+    ],
+    [
+     "median",
+     "median",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "road",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ],
+    [
+     "bld",
+     "road",
+     "median",
+     "road",
+     "bld"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "clock",
+     "wCornerA",
+     "wCornerB",
+     "wTrack",
+     "wCornerC_n",
+     "rBank_n",
+     "clock"
+    ],
+    "x": -4,
+    "y": 1,
+    "rot": 1
+   }
+  },
+  {
+   "key": "wood|walk,road,walk,road,walk/road,road,road,road,road/walk,walk,walk,walk,walk/road,road,road,road,road/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "walk",
+     "road",
+     "walk",
+     "road",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 2,
+   "example": {
+    "stage": "時計(昼→夜→昼)",
+    "order": [
+     "clock",
+     "wTrack",
+     "wCornerC_n",
+     "wCornerA",
+     "rBank_n",
+     "clock",
+     "wCornerB"
+    ],
+    "x": 1,
+    "y": 1,
+    "rot": 0
+   }
+  },
+  {
+   "key": "wood|bld,bld,bld,bld,walk/bld,bld,bld,bld,bld/bld,bld,bld,bld,bld/none,bld,bld,bld,bld/none,none,bld,bld,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "bld",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "bld",
+     "bld",
+     "bld",
+     "bld"
+    ],
+    [
+     "none",
+     "none",
+     "bld",
+     "bld",
+     "walk"
+    ]
+   ],
+   "count": 1,
+   "example": {
+    "stage": "画面の向き",
+    "order": [
+     "wAwayL",
+     "wCornerA",
+     "wInsideL",
+     "wTowardL"
+    ],
+    "x": -1,
+    "y": 2,
+    "rot": 3
+   }
+  },
+  {
+   "key": "wood|road,road,road,road,road/road,road,road,road,road/walk,walk,walk,walk,walk/walk,bld,bld,bld,walk/walk,walk,walk,walk,walk",
+   "env": "wood",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ],
+    [
+     "walk",
+     "bld",
+     "bld",
+     "bld",
+     "walk"
+    ],
+    [
+     "walk",
+     "walk",
+     "walk",
+     "walk",
+     "walk"
+    ]
+   ],
+   "count": 1,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "wCornerA",
+     "rLookX",
+     "rDoorX",
+     "wFaceRoad",
+     "wRightA"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 2
+   }
+  },
+  {
+   "key": "wood|road,road,road,road,road/road,road,road,road,road/road,road,road,road,road/road,road,road,road,road/road,road,road,road,road",
+   "env": "wood",
+   "cells": [
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ],
+    [
+     "road",
+     "road",
+     "road",
+     "road",
+     "road"
+    ]
+   ],
+   "count": 1,
+   "example": {
+    "stage": "車道の向こう側",
+    "order": [
+     "wFaceRoad",
+     "rLookX",
+     "rDoorX",
+     "wCornerA",
+     "wRightA"
+    ],
+    "x": 1,
+    "y": -1,
+    "rot": 0
+   }
+  }
+ ]
+}

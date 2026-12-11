@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映像編集パズル</title>
+<!-- 遊ぶ用の入口(簡易。12/11 04:51 ユーザー)。題と「はじめる」・ステージ選び・全画面。ゲーム本体は board.html?play=1&stage=番号 を、このページいっぱいの枠で開く。
+     全画面はこのページに掛けるので、ステージを替えても解けない。題・見た目は仮。 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zen-kaku-gothic-new/700.css">
+<style>
+:root{--ink:#1f3133;--paper:#efe6d2;--teal:#78aba1;--yel:#ffa914}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#bfd0cb;color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#game{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#bfd0cb}
+#menu{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#a9c4bd,#cfdcd6);padding:24px;overflow:auto}
+#menu[hidden]{display:none}
+#box{text-align:center;max-width:720px}
+h1{margin:0;font-size:clamp(34px,7vw,72px);letter-spacing:.08em;line-height:1.2;text-wrap:balance}
+#sub{margin:.4em 0 1.6em;font-weight:700;color:#3f7f84;letter-spacing:.1em}
+button{font:inherit;font-weight:700;border-radius:99px;border:3px solid #9aa4ad;background:var(--yel);color:#3a2a08;cursor:pointer;padding:.55em 1.6em}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#start{font-size:22px;padding:.6em 2.4em}
+#row{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#row button,#fs{background:#fbf7ec;font-size:14px}
+#stages{margin-top:22px}#stages[hidden]{display:none}#stages p{margin:0 0 8px;font-size:13px;font-weight:700}
+#list{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#list button{width:46px;height:46px;padding:0;background:#fbf7ec}
+#q[hidden]{display:none!important}#q{margin-top:18px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:700}#q button{background:#fbf7ec;font-size:13px;padding:.35em 1em}#q button[aria-pressed=true]{background:var(--yel)}
+#hint{margin-top:26px;font-size:12px;color:#4d605f}
+</style></head><body>
+<div id="menu"><div id="box">
+<h1>映像編集パズル</h1>
+<p id="sub">カットをつないで、家に帰ろう</p>
+<button id="start" type="button">はじめる</button>
+<div id="row"><button id="cont" type="button" hidden>つづきから</button><button id="fs" type="button">全画面にする</button></div>
+<div id="q" role="group" aria-label="画質"><span>画質(カクカクする時は軽く)</span><button type="button" data-q="0">ふつう</button><button type="button" data-q="1">軽い</button><button type="button" data-q="2">もっと軽い</button><button type="button" data-q="3">最軽量</button><button type="button" data-q="4">最軽量+映像なめらか</button></div>
+<div id="stages" hidden><p>ステージを選ぶ</p><div id="list"></div></div>
+<p id="hint">遊んでいる間:F キーで全画面の切りかえ/クリアのあと「メニューに戻る」でここへ戻ります</p>
+</div></div>
+<script>window.SIMPLE_BUILD=1</script>
+<script>
+/* 簡易版(テストプレイ用。12/11 14:55 ユーザー):play.html?simple=1、または Web 用フォルダ build_test の入口。盤は board.html?simple=1(盤の 3D の代わりに、判定の図を出す) */
+const SIMPLE=/[?&]simple=1/.test(location.search)||!!window.SIMPLE_BUILD;
+const $=i=>document.getElementById(i),KEY=SIMPLE?'montage_test':'montage_play';let SAVE={n:0,last:0,q:0};try{Object.assign(SAVE,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(_){}};let frame=null;
+function fs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(_){}}
+function menu(){if(frame){frame.remove();frame=null}$('menu').hidden=false;$('cont').hidden=!(SAVE.last>0);$('stages').hidden=!(SAVE.n>0);const L=$('list');L.textContent='';
+  for(let k=0;k<SAVE.n;k++){const b=document.createElement('button');b.type='button';b.textContent=k+1;b.setAttribute('aria-label','ステージ '+(k+1));b.onclick=()=>play(k);L.appendChild(b)}$('start').focus()}
+function play(k){if(frame)frame.remove();frame=document.createElement('iframe');frame.id='game';frame.title='ゲーム';frame.allow='fullscreen';frame.src='board.html?play=1&stage='+k+(SIMPLE?'&simple=1':(SAVE.q?'&lite='+SAVE.q:''));document.body.appendChild(frame);$('menu').hidden=true;frame.focus()}
+$('start').onclick=()=>play(0);$('cont').onclick=()=>play(SAVE.last||0);$('fs').onclick=fs;
+addEventListener('message',ev=>{const d=ev.data;if(!d||!frame||ev.source!==frame.contentWindow)return;
+  if(d.play==='stage'){SAVE.n=d.n|0;SAVE.last=d.k|0;keep()}else if(d.play==='menu')menu();else if(d.play==='fs')fs()});
+addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!frame)fs()});
+document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'全画面をやめる':'全画面にする'});
+const qset=()=>{for(const b of document.querySelectorAll('#q button'))b.setAttribute('aria-pressed',(+b.dataset.q===(SAVE.q|0))?'true':'false')};for(const b of document.querySelectorAll('#q button'))b.onclick=()=>{SAVE.q=+b.dataset.q;keep();qset()};qset();
+if(SIMPLE){document.title='映像編集パズル(テストプレイ版)';$('sub').textContent='テストプレイ版(盤は判定の図、映像は実際のカット)';$('q').hidden=true;$('hint').textContent='遊び方:まわりのカット(フィルム)をつかんで、まん中の点線の枠へ重ねると、つながります。上の「1つ外す」で戻せます。F キーで全画面';SAVE.n=Math.max(SAVE.n|0,12)}
+menu();
+</script></body></html>
